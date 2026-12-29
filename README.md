@@ -30,7 +30,7 @@ Extension VS Code qui regroupe dans la barre latérale **tes pull requests GitHu
 git clone <url-du-repo> && cd GitOrchestre
 npm install
 npm run compile
-npx @vscode/vsce package --allow-missing-repository --skip-license
+npx @vscode/vsce package
 code --install-extension gitorchestre-0.0.1.vsix
 ```
 
