@@ -1,0 +1,75 @@
+{
+  "name": "gitorchestre",
+  "displayName": "GitOrchestre",
+  "description": "My open pull requests, reviewer comments and pending review requests across all repositories",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitorchestre",
+          "title": "GitOrchestre",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitorchestre": [
+        {
+          "type": "webview",
+          "id": "gitorchestre.prs",
+          "name": "Pull requests"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitorchestre.refresh",
+        "title": "Rafraîchir",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitorchestre.refresh",
+          "when": "view == gitorchestre.prs",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GitOrchestre",
+      "properties": {
+        "gitorchestre.rootFolder": {
+          "type": "string",
+          "default": "~",
+          "description": "Dossier parcouru (3 niveaux) pour retrouver le clone local d'un dépôt"
+        },
+        "gitorchestre.refreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "description": "Intervalle de rafraîchissement en minutes"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "^5.4.0"
+  }
+}
